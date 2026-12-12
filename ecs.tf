@@ -4,6 +4,7 @@ data "aws_ecr_repository" "repo" {
 
 module "ecs_cluster" {
   source       = "terraform-aws-modules/ecs/aws//modules/cluster"
+  version      = "5.12.1"
   cluster_name = "social-network-cluster"
 
   fargate_capacity_providers = {
@@ -178,6 +179,7 @@ resource "aws_cloudwatch_log_group" "ecs_app" {
 
 module "ecs_service" {
   source      = "terraform-aws-modules/ecs/aws//modules/service"
+  version     = "5.12.1"
   cluster_arn = module.ecs_cluster.arn
   cpu         = 2048
   memory      = 4096
